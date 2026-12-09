@@ -2,6 +2,7 @@ package com.bp.librarymanagement.controller;
 
 
 import com.bp.librarymanagement.entity.IssueRecord;
+import com.bp.librarymanagement.service.IssueRecordService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

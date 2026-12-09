@@ -3,6 +3,7 @@ package com.bp.librarymanagement.controller;
 
 import com.bp.librarymanagement.dto.BookDTO;
 import com.bp.librarymanagement.entity.Book;
+import com.bp.librarymanagement.service.BookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,8 +33,8 @@ public class BookController {
 
     @GetMapping()
 
-    public ResponseEntity<List<Book>> getAllBooks(@PathVariable Long bookId){
-        return ResponseEntity.ok(bookService.getAllBooks(bookId));
+    public ResponseEntity<List<Book>> getAllBooks(){
+        return ResponseEntity.ok(bookService.getAllBooks());
     }
 
     @PutMapping("/{id}")
@@ -46,7 +47,7 @@ public class BookController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<String> deleteBook(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteBook(@PathVariable Long id) {
         bookService.deleteBook(id);
         return ResponseEntity.ok().build();
     }

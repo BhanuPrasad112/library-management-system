@@ -1,11 +1,15 @@
 package com.bp.librarymanagement.service;
 
+import com.bp.librarymanagement.dto.LoginRequestDTO;
+import com.bp.librarymanagement.dto.LoginResponseDTO;
 import com.bp.librarymanagement.dto.RegisterRequestDTO;
 import com.bp.librarymanagement.entity.User;
+import com.bp.librarymanagement.jwt.JwtService;
 import com.bp.librarymanagement.repository.BookRepository;
 import com.bp.librarymanagement.repository.UserRespository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +27,9 @@ public class AuthenticationService {
 
     @Autowired
     private AuthenticationManager authenticationManager;
+
+    @Autowired
+    private JwtService jwtService;
 
     public User registerNormalUser(RegisterRequestDTO registerRequestDTO) {
 
@@ -58,6 +65,21 @@ public class AuthenticationService {
         user.setRoles(roles);
         userRespository.save(user);
         return user;
+    }
+
+
+    public LoginResponseDTO login(LoginRequestDTO loginRequestDTO){
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequestDTO.getUsername(),loginRequestDTO.getPassword()));
+
+        User user = userRespository.findByUsername(loginRequestDTO.getUsername()).orElseThrow(() -> new RuntimeException("user not found"));
+
+        String token = jwtService.generateToken(user);
+
+
+        LoginResponseDTO loginResponseDTO = new LoginResponseDTO();
+        loginResponseDTO.setToken(token);
+        return loginResponseDTO;
+
     }
 
 

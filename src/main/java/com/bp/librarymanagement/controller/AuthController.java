@@ -4,6 +4,7 @@ import com.bp.librarymanagement.dto.LoginRequestDTO;
 import com.bp.librarymanagement.dto.LoginResponseDTO;
 import com.bp.librarymanagement.dto.RegisterRequestDTO;
 import com.bp.librarymanagement.entity.User;
+import com.bp.librarymanagement.service.AuthenticationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

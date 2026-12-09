@@ -1,6 +1,7 @@
 package com.bp.librarymanagement.config;
 
 
+import com.bp.librarymanagement.jwt.JwtAuthenticationFilter;
 import com.bp.librarymanagement.service.CustomUserDetailsService;
 import lombok.Builder;
 import org.springframework.beans.factory.annotation.Autowired;

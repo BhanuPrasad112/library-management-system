@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 
 @Entity
 @Data
+@Table(name = "users")
 public class User implements UserDetails {
 
     @Id
